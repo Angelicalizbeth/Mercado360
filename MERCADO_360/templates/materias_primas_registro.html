@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Materias Primas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+<div class="overlay">
+    <div class="contenedor">
+        <h2>🏪 Registro de Materias Primas</h2>
+
+        <form method="POST">
+            <label>Cliente</label>
+            <input type="text" name="cliente" placeholder="Nombre del cliente" required autocomplete="off">
+
+            <label>Teléfono</label>
+            <input type="text" name="telefono" placeholder="Teléfono" required>
+
+            <label>Producto</label>
+            <input type="text" name="producto" placeholder="Nombre del producto" required>
+
+            <label>Cantidad</label>
+            <input type="number" step="0.01" name="cantidad" placeholder="Cantidad" required>
+
+            <label>Unidad</label>
+            <input type="text" name="unidad" placeholder="kg, g, L, ml, pieza, etc." required>
+
+            <label>Observaciones</label>
+            <textarea name="observaciones" rows="4" placeholder="Observaciones o notas adicionales..."></textarea>
+
+            <label>Fecha</label>
+            <input type="date" name="fecha" required>
+
+            <button type="submit">
+                💾 Guardar Registro
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

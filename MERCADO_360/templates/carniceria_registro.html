@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Carnicería</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+<div class="overlay">
+    <div class="contenedor">
+        <h2>🥩 Registro de Carnicería</h2>
+
+        <form method="POST">
+            <input type="text" name="cliente" placeholder="Nombre del Cliente" required autocomplete="off">
+
+            <input type="text" name="telefono" placeholder="Teléfono" required>
+
+            <input type="text" name="tipo_carne" placeholder="Tipo de Carne (Res, Cerdo, Pollo...)" required>
+
+            <input type="number" step="0.01" name="kilos" placeholder="Cantidad en Kilos (Ej: 2.50)" required>
+
+            <input type="number" step="0.01" name="precio" placeholder="Precio Total ($)" required>
+
+            <textarea name="observaciones" placeholder="Observaciones o notas adicionales..."></textarea>
+
+            <input type="date" name="fecha" required>
+
+            <button type="submit">Guardar</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

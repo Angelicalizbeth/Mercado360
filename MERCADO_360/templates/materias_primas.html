@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materias Primas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/negocios.css') }}">
+    <style>
+        /* Bloque de información con estética burbuja pastel */
+        .info-local {
+            margin-top: 20px;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 16px;
+            display: inline-block;
+            text-align: left;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 20px rgba(167, 216, 255, 0.15);
+        }
+        .info-item {
+            margin: 8px 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: #5c4d7d; /* Tono lila oscuro */
+        }
+        .info-item span {
+            font-weight: 700;
+            color: #4a4e69;
+        }
+        .info-item a {
+            color: #ff69b4; /* Rosa pastel para enlace telefónico */
+            text-decoration: none;
+        }
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="materias">
+
+<header>
+    <img src="{{ url_for('static', filename='img/logo_velvet.png') }}" class="logo">
+    <h1>🏪 Materias Primas Duran Diaz</h1>
+</header>
+
+<main class="contenedor">
+
+    <!-- Sección de Descripción -->
+    <section class="descripcion">
+        <h2>Productos para abastecimiento</h2>
+        <p>
+            Venta de materias primas para negocios,
+            restaurantes y comercios locales.
+            Encuentra productos de calidad para el desarrollo de tus recetas.
+        </p>
+        
+        <!-- 🏪 Datos integrados desde la tabla para Local 2 -->
+        <div class="info-local">
+            <div class="info-item">👤 <span>Locatario:</span> Eduardo Duran Diaz</div>
+            <div class="info-item">📍 <span>Ubicación:</span> Local 49, Mercado Melchor Ocampo</div>
+            <div class="info-item">📱 <span>Teléfono:</span> <a href="tel:5530132999">5530132999</a></div>
+            <div class="info-item">🕒 <span>Horario:</span> 7:30 a.m - 6:30 p.m</div>
+            <div class="info-item">💼 <span>Giro:</span> Materia Prima y Chile Secos</div>
+        </div>
+    </section>
+
+    <!-- 📸 SECCIÓN DE IMÁGENES -->
+    <section class="galeria">
+        <img src="{{ url_for('static', filename='img/materias_primas1.png') }}" alt="Materias Primas Local">
+        <img src="{{ url_for('static', filename='img/materias_primas2.png') }}" alt="Dulces">
+        <img src="{{ url_for('static', filename='img/materias_primas3.png') }}" alt="Chetos y mas">
+    </section>
+
+    <!-- 🎬 SECCIÓN DE VIDEOS -->
+    <section class="multimedia">
+        <h2>Insumos</h2>
+        <div class="videos">
+            <video controls>
+                <source src="{{ url_for('static', filename='videos/materias_primas1.mp4') }}" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+    </section>
+
+    <!-- Botón para ir al formulario -->
+    <section class="boton">
+        <a href="{{ url_for('formulario_materias') }}" class="btn">
+            📝 Realizar Registro
+        </a>
+    </section>
+
+</main>
+
+</body>
+</html>

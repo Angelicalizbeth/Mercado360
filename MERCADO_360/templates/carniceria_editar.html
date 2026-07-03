@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Carnicería</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <div class="contenedor">
+
+        <h2>Editar Registro</h2>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="cliente"
+                   value="{{ registro.cliente }}"
+                   required>
+
+            <input type="text"
+                   name="telefono"
+                   value="{{ registro.telefono }}"
+                   required>
+
+            <input type="text"
+                   name="tipo_carne"
+                   value="{{ registro.tipo_carne }}"
+                   required>
+
+            <input type="number"
+                   step="0.01"
+                   name="kilos"
+                   value="{{ registro.kilos }}"
+                   required>
+
+            <input type="number"
+                   step="0.01"
+                   name="precio"
+                   value="{{ registro.precio }}"
+                   required>
+
+            <textarea
+                name="observaciones">{{ registro.observaciones }}</textarea>
+
+            <input type="date"
+                   name="fecha"
+                   value="{{ registro.fecha }}"
+                   required>
+
+            <button type="submit" class="btn">
+                Actualizar
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

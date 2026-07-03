@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Papelería</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+<div class="overlay">
+    <div class="contenedor">
+        <h2>✏️ Registro de Papelería</h2>
+
+        <form method="POST">
+            <input type="text" name="cliente" placeholder="Nombre del Cliente" required autocomplete="off">
+            <input type="text" name="telefono" placeholder="Teléfono de Contacto" required>
+            <input type="email" name="correo" placeholder="Correo Electrónico (Opcional)">
+            <input type="text" name="producto" placeholder="Nombre del Producto" required>
+            <input type="number" name="cantidad" placeholder="Cantidad" required>
+            <textarea name="observaciones" placeholder="Observaciones o detalles de la entrega..."></textarea>
+            <input type="date" name="fecha" required>
+
+            <button type="submit">Guardar Registro</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

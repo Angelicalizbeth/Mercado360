@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mercado 360</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            /* 🎨 Fondo con degradado fluido usando tu paleta de colores pastel */
+            background: linear-gradient(
+                135deg,
+                #dff6ff, /* Azul pastel */
+                #fff8d6, /* Amarillo pastel */
+                #ffe4f1, /* Rosa pastel */
+                #efe1ff  /* Lila pastel */
+            );
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #4a4e69;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra de Navegación Superior (Efecto cristal translúcido) */
+        header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(167, 216, 255, 0.2);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo-area h1 {
+            font-size: 24px;
+            color: #7b61ff; /* Lila encendido para el logo */
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .usuario-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bienvenida {
+            font-size: 16px;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .bienvenida span {
+            color: #4a4e69;
+            font-weight: 700;
+            text-transform: capitalize;
+            background: linear-gradient(120deg, #ff9ebb, #a7d8ff);
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .btn-logout {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff9ebb 0%, #ff69b4 100%); /* Rosa pastel brillante */
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Contenido Principal */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #5c4d7d; /* Purpura suave */
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .subtitulo {
+            color: #7d8597;
+            margin-bottom: 50px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Contenedor de Tarjetas (Grid) */
+        .grid-negocios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            justify-content: center;
+        }
+
+        /* Tarjeta Base (Efecto Burbuja de Cristal Burbujeante) */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(167, 216, 255, 0.25);
+            border: 3px solid #ffffff;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Animación jugosa al pasar el cursor */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(123, 97, 255, 0.2);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Círculos de los Iconos */
+        .icon {
+            font-size: 45px;
+            margin-bottom: 25px;
+            width: 85px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: inset 0 4px 10px rgba(255,255,255,0.6);
+        }
+
+        /* Fondos individuales de círculos en tonos pastel */
+        .card-carniceria .icon { background-color: #ffe4f1; border: 2px solid #ffb6c1; } /* Rosa */
+        .card-papeleria .icon  { background-color: #dff6ff; border: 2px solid #a7d8ff; } /* Azul */
+        .card-materias .icon   { background-color: #efe1ff; border: 2px solid #d6bbfb; } /* Lila */
+
+        .card h3 {
+            font-size: 22px;
+            color: #5c4d7d;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #7d8597;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Botón interactivo de las Tarjetas */
+        .btn-entrar {
+            width: 100%;
+            padding: 14px;
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-entrar:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        /* Degradados pastel para los botones de acción */
+        .btn-carniceria { background: linear-gradient(135deg, #ff9ebb 0%, #ff69b4 100%); } /* Rosa */
+        .btn-papeleria  { background: linear-gradient(135deg, #a7d8ff 0%, #6ba6ff 100%); } /* Azul */
+        .btn-materias   { background: linear-gradient(135deg, #d6bbfb 0%, #9b6bff 100%); } /* Lila */
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="{{ url_for('static', filename='img/logo_velvet.png') }}" alt="Logo Velvet">
+            <h1>VELVET WEB</h1>
+        </div>
+
+        <div class="usuario-info">
+            <p class="bienvenida">¡Hola, <span>{{ session['nombre'] }}</span>!</p>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <main>
+        <h2>Menu de los locales</h2>
+        <p class="subtitulo">Selecciona el local que desees</p>
+
+        <div class="grid-negocios">
+
+            <div class="card card-carniceria">
+                <div class="icon">🥩</div>
+                <h3>Carnicería</h3>
+                <p>Aqui puedes pedir o revisar kilos despachados, precios de res o cerdo.</p>
+                <a href="{{ url_for('carniceria') }}" class="btn-entrar btn-carniceria">Seleccionar carniceria</a>
+            </div>
+
+            <div class="card card-papeleria">
+                <div class="icon">📕</div>
+                <h3>Papelería Santo Domingo</h3>
+                <p>Aqui econtraras utilesescolares, de oficina y el surtido de materiales.</p>
+                <a href="{{ url_for('papeleria') }}" class="btn-entrar btn-papeleria">Seleccionar papelería</a>
+            </div>
+
+            <div class="card card-materias">
+                <div class="icon">📦</div>
+                <h3>Materias Primas</h3>
+                <p>En esta seccion encontraras el abastecimiento de insumos, unidades de medida en kilogramos o litros para locales comerciales y restaurantes.</p>
+                <a href="{{ url_for('materias_primas') }}" class="btn-entrar btn-materias">Seleccionar materias primas</a>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

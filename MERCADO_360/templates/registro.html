@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario - Mercado 360</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(
+                135deg,
+                #efe1ff, /* Lila pastel */
+                #ffe4f1, /* Rosa pastel */
+                #fff8d6, /* Amarillo pastel */
+                #dff6ff  /* Azul pastel */
+            );
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card-registro {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            max-width: 450px;
+            width: 100%;
+            padding: 40px 30px;
+            border-radius: 24px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 15px 35px rgba(167, 216, 255, 0.3);
+            text-align: center;
+        }
+
+        .logo-registro {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 26px;
+            color: #5c4d7d;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .subtitulo {
+            font-size: 14px;
+            color: #7d8597;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #5c4d7d;
+            padding-left: 4px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid rgba(123, 97, 255, 0.15);
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 14px;
+            font-size: 15px;
+            color: #4a4e69;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #a7d8ff;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(167, 216, 255, 0.4);
+        }
+
+        .btn-registrar {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d6bbfb 0%, #9b6bff 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(155, 107, 255, 0.25);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-registrar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(155, 107, 255, 0.35);
+        }
+
+        .footer-link {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #7d8597;
+            font-weight: 500;
+        }
+
+        .footer-link a {
+            color: #ff69b4;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+            color: #e04d95;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-registro">
+        <img src="{{ url_for('static', filename='img/logo_velvet.png') }}" class="logo-registro" alt="Logo">
+        
+        <h2>Crear Cuenta</h2>
+        <p class="subtitulo">Regístrate como cliente para explorar el Mercado 360</p>
+
+        <form action="{{ url_for('registro') }}" method="POST">
+            
+            <!-- Campo: Nombre -->
+            <div class="input-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required autocomplete="off">
+            </div>
+
+            <!-- Campo: Usuario -->
+            <div class="input-group">
+                <label for="usuario">Usuario</label>
+                <input type="text" id="usuario" name="usuario" placeholder="Crea tu nombre de usuario" required autocomplete="off">
+            </div>
+
+            <!-- Campo: Contraseña -->
+            <div class="input-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-registrar">Registrarse ✨</button>
+        </form>
+
+        <p class="footer-link">
+            ¿Ya tienes una cuenta? <a href="{{ url_for('login') }}">Inicia sesión aquí</a>
+        </p>
+    </div>
+
+</body>
+</html>
